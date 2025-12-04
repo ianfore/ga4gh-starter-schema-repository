@@ -24,10 +24,12 @@ public class FileDataModelSupplier extends BaseSchemaProvider implements DataMod
 
     private final ObjectMapper objectMapper = new ObjectMapper();
     
-    private File directory;
-    
-    public FileDataModelSupplier(String modelRoot) {
+    private final String namespace;
+    private final File directory;
+
+    public FileDataModelSupplier(String namespace, String modelRoot) {
     	directory = new File(modelRoot);
+        this.namespace = namespace;
     }
 
     @Override
@@ -60,7 +62,7 @@ public class FileDataModelSupplier extends BaseSchemaProvider implements DataMod
                 	if (file.endsWith("data_dict.json")) {
                     	String schemaName = file.replace(".data_dict.json", "");                		
                     	log.debug("found schema: " + file);
-                    	Schema dict = new Schema(schemaName, "v1", Arrays.asList("local") , "released");
+                    	Schema dict = new Schema(namespace, schemaName, "v1", Arrays.asList("local") , "released");
                     	schemas.add(dict);
                     }
                 }

@@ -16,6 +16,7 @@ import lombok.Setter;
 //@JsonView(SerializeView.Public.class)
 public class Schema {
 
+      private String namespace;
 	  private String schemaName;
 	  private String latestVersion;
 	  private List<String> maintainer;
@@ -23,9 +24,9 @@ public class Schema {
 	  
 	  Schema() {}
 
-	public Schema(String schemaName, String latestVersion, List<String> maintainer, String lifecycleStage) {
-
-	    this.schemaName = schemaName;
+	public Schema(String namespace, String schemaName, String latestVersion, List<String> maintainer, String lifecycleStage) {
+        this.namespace = namespace;
+        this.schemaName = schemaName;
 	    this.latestVersion = latestVersion;
 	    this.maintainer = maintainer;
 	    this.lifecycleStage = lifecycleStage;

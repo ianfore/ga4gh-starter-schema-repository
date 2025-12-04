@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -14,11 +13,11 @@ import com.dnastack.ga4gh.dataconnect.model.DataModel;
 
 import lombok.extern.slf4j.Slf4j;
 
-import org.ga4gh.schema.model.NamespaceResponse;
+import org.ga4gh.schema.model.NamespacesResponse;
 import org.ga4gh.schema.model.ReturnTypesResponse;
 import org.ga4gh.schema.model.Schema;
 import org.ga4gh.schema.model.SchemaRegistryServiceInfo;
-import org.ga4gh.schema.model.SchemaResponse;
+import org.ga4gh.schema.model.SchemasResponse;
 import org.ga4gh.schema.model.SchemaVersion;
 import org.ga4gh.schema.model.SchemaVersionsResponse;
 import org.ga4gh.schema.provider.SchemaManager;
@@ -37,19 +36,18 @@ public class SchemaRegistryController {
 
 
   @GetMapping("/schemas")
-  SchemaResponse allSchemas() {
+  SchemasResponse allSchemas() {
 	  List<String> maintainers = Arrays.asList("dbGaP", "U Wash");
-	  Schema test = new Schema("phs001554", "v2",  maintainers, "released");
+	  Schema test = new Schema("dbGaP", "phs001554", "v2",  maintainers, "released");
 	  List<Schema> schemas = new ArrayList<>();
 	  schemas.add(test);
-	  SchemaResponse response= new SchemaResponse("dbGaP", schemas);
+	  SchemasResponse response= new SchemasResponse(schemas);
 	  return(response);
   }
 
   @GetMapping("/namespaces")
-  NamespaceResponse all() {
-	  NamespaceResponse response= new NamespaceResponse("http://localCatalog", manager.getNamespaces());
-    return response;
+  NamespacesResponse all() {
+      return new NamespacesResponse(manager.getNamespaces());
   }
   
   @GetMapping("/dicts/{namespace}/{schema_name}/versions/{semantic_version}")
@@ -80,23 +78,22 @@ public class SchemaRegistryController {
   }
   
   @GetMapping("/dictionaries/{schema_name}/{schema_version}")
-  SchemaResponse dictSchemas(@PathVariable String namespace,
-		  @PathVariable String schema_name,
-		  @PathVariable String schema_version
+  SchemasResponse dictSchemas(@PathVariable String namespace,
+                              @PathVariable String schema_name,
+                              @PathVariable String schema_version
 		  ) {
     
      log.debug(schema_name + " " + schema_version);
      List<Schema> schemas = manager.getProvider(namespace).getSchemas(schema_name + "/" + schema_version);
-     SchemaResponse response= new SchemaResponse("dbGaP", schemas);
+     SchemasResponse response= new SchemasResponse(schemas);
      return(response);
   }
   
   @GetMapping("/schemas/{namespace}")
-
-  SchemaResponse getSchemas(@PathVariable String namespace,
-		  @RequestParam(required = false) String study,
-		  @RequestParam(required = false) String study_version,
-		  @RequestParam(required = false) String lifecycle_stage
+  SchemasResponse getSchemas(@PathVariable String namespace,
+                             @RequestParam(required = false) String study,
+                             @RequestParam(required = false) String study_version,
+                             @RequestParam(required = false) String lifecycle_stage
 		  ) {
     
      log.debug(study + " " + study_version);
@@ -108,7 +105,7 @@ public class SchemaRegistryController {
     	 studyString = study + "/" + study + "." + study_version;
      }
      List<Schema> schemas = provider.getSchemas(studyString);
-	 SchemaResponse response= new SchemaResponse(namespace, schemas);
+	 SchemasResponse response= new SchemasResponse(schemas);
 	 return(response);
   }
 
@@ -119,9 +116,8 @@ public class SchemaRegistryController {
 	   log.debug("namespace is  " + namespace);
 	   SchemaProvider provider = manager.getProvider(namespace);
 	   log.debug("schema provider class  is  " + provider.getClass().getName());
-	   String studyString = "";
-	   List<SchemaVersion> versions = provider.getSchemaVersions(studyString);
-		 SchemaVersionsResponse response= new SchemaVersionsResponse(schema_name, versions);
+	   List<SchemaVersion> versions = provider.getSchemaVersions(schema_name);
+		 SchemaVersionsResponse response= new SchemaVersionsResponse(versions);
 		 return(response);
 	}
 	

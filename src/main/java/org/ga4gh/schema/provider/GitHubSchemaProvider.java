@@ -25,16 +25,16 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class GitHubSchemaProvider extends BaseSchemaProvider implements SchemaProvider {
 
-	private String repository;
-	private List<String> schemaPaths;
+    private final String namespace;
+    private String repository;
 	private GHRepository repo;
 	private String schemaBase;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-	public GitHubSchemaProvider(String repository, String schemaBase) {
-		repository = repository;
-		//this.schemaPaths = schemaPaths;
+	public GitHubSchemaProvider(String namespace, String repository, String schemaBase) {
+        this.namespace = namespace;
+        repository = repository;
 		repo = null;
 		this.schemaBase = schemaBase;
 		
@@ -85,7 +85,7 @@ public class GitHubSchemaProvider extends BaseSchemaProvider implements SchemaPr
 			List<String> maintainers = Arrays.asList(owner.getName());
 			for (GHContent content : contents) {
 				//schemas.add(new Schema(content.getName(), content.getSha(),  maintainers, "released"));
-				schemas.add(new Schema(content.getName(), "1.x",  maintainers, "released"));
+				schemas.add(new Schema(namespace, content.getName(), "1.x",  maintainers, "released"));
 			  }
 			return schemas;
 			
@@ -97,7 +97,7 @@ public class GitHubSchemaProvider extends BaseSchemaProvider implements SchemaPr
 	}
 
 	@Override
-	public List<SchemaVersion> getSchemaVersions(String schema) {
+	public List<SchemaVersion> getSchemaVersions(String schemaName) {
 		List<SchemaVersion> versions = new ArrayList<>();
 		try {
 			PagedIterable<GHTag> listTags = repo.listTags();
@@ -110,7 +110,7 @@ public class GitHubSchemaProvider extends BaseSchemaProvider implements SchemaPr
 				SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSX");
 			    String formattedDate = dateFormat.format(tag.getCommit().getCommitDate());
 			    String tagName = tag.getName();
-			    SchemaVersion v = new SchemaVersion(tagName, getStatus(tagName), maintainers,
+			    SchemaVersion v = new SchemaVersion(schemaName, tagName, getStatus(tagName), maintainers,
 			    		formattedDate, //releaseDate
 			    		"" ); //String releaseNotes
 				versions.add(v);

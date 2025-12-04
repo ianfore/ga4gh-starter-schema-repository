@@ -17,7 +17,8 @@ import lombok.Setter;
 //@JsonView(SerializeView.Public.class)
 public class Namespace {
 
-	  private String namespaceName;
+      private String server;
+      private String namespaceName;
 	  private String contactUrl;
 
 }
