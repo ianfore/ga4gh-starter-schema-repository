@@ -110,7 +110,10 @@ public class SchemaRegistryController {
   }
 
 
-	@GetMapping("/schemas/{namespace}/{schema_name}/versions/")
+	@GetMapping({
+        "/schemas/{namespace}/{schema_name}/versions/", // For backward compatibility. Spec now defines without trailing slash.
+        "/schemas/{namespace}/{schema_name}/versions"
+    })
 	SchemaVersionsResponse getSchemaVersions(@PathVariable String namespace, @PathVariable String schema_name) {
 	  
 	   log.debug("namespace is  " + namespace);
