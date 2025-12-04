@@ -14,18 +14,11 @@ import lombok.Setter;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 //@JsonView(SerializeView.Public.class)
-public class SchemaVersionsResponse {
+public class SchemaVersionsResponse extends PagedResponse<SchemaVersion> {
 
-	  private String schemaName;
-	  private List<SchemaVersion> versions;
-
-	  
-	public SchemaVersionsResponse(String schemaName, List<SchemaVersion> versions) {
-
-	    this.schemaName = schemaName;
-	    this.versions = versions;
-
-  }
+    public SchemaVersionsResponse(List<SchemaVersion> versions) {
+        super(versions, Pagination.SINGLE_PAGE);
+    }
 }
 
 

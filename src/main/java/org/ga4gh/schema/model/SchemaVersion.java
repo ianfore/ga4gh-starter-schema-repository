@@ -16,6 +16,7 @@ import lombok.Setter;
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class SchemaVersion {
 
+      private String schemaName;
 	  private String version;
 	  private String status;
 	  private List<String> contributors;
@@ -24,10 +25,11 @@ public class SchemaVersion {
 	  
 	  SchemaVersion() {}
 
-	public SchemaVersion(String version, String status, List<String> contributors,
-			String releaseDate, String releaseNotes) {
+	public SchemaVersion(String schemaName, String version, String status, List<String> contributors,
+                         String releaseDate, String releaseNotes) {
 
-	    this.version = version;
+        this.schemaName = schemaName;
+        this.version = version;
 	    this.status = status;
 	    this.contributors = contributors;
 	    this.releaseDate = releaseDate;

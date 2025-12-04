@@ -48,7 +48,8 @@ public class DbGaPSchemaProvider implements SchemaProvider {
     private final String base = "https://ftp.ncbi.nlm.nih.gov";
     private final String ftpbase = "ftp.ncbi.nlm.nih.gov";
     private FTPClient ftp;
-    
+
+    private final String namespace;
     private final String idPrefix = "dbgap:";
     
     //private Map<String, String> dictMap;
@@ -56,8 +57,9 @@ public class DbGaPSchemaProvider implements SchemaProvider {
     private Pattern pattern;
     
     
-    public DbGaPSchemaProvider() {
-    	//this.dictMap = getModelMap(); 
+    public DbGaPSchemaProvider(String namespace) {
+        this.namespace = namespace;
+        //this.dictMap = getModelMap();
     	this.pattern = Pattern.compile(".*\\.(pht\\d*\\.v\\d*)\\..*");
     	
     	// don't connect to FTP until needed, but instantiate a client
@@ -254,7 +256,7 @@ public class DbGaPSchemaProvider implements SchemaProvider {
 		if (studyVersion != null && studyVersion.length() > 0) {
 			List<DataDict> dictionaries = getDictionaries(studyVersion);
 			for (DataDict dict : dictionaries) {
-				 schemas.add(new Schema(dict.getDictFullName(), dict.getVersion(),  maintainers, "released"));
+				 schemas.add(new Schema(namespace, dict.getDictFullName(), dict.getVersion(),  maintainers, "released"));
 			}
 		}
 		else {
